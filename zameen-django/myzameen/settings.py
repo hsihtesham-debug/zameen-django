@@ -1,14 +1,14 @@
-[3:26 AM, 12/2/2026] shking: CSRF_TRUSTED_ORIGINS = [
+ CSRF_TRUSTED_ORIGINS = [
     "https://zameen-django-production.up.railway.app",
     "https://*.up.railway.app",
 ]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
-[3:30 AM, 12/2/2026] shking: import os
+ import os
 from pathlib import Path
 
-BASE_DIR = Path(_file_).resolve().parent.parent
+BASE_DIR = Path(_ _file_ _).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
