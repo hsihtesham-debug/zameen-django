@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dealer Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 16px;
+      color: #222;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .top-bar a {
+      text-decoration: none;
+      color: #1a73e8;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #0d6efd;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0b5ed7;
+    }
+    .msg {
+      background: #e6f4ea;
+      color: #137333;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="{% url 'property_list' %}">All Properties</a>
+      <a href="{% url 'my_properties' %}">My Properties</a>
+    </div>
+
+    <h2>Dealer Profile Setup</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="full_name">Full Name *</label>
+        <input type="text" id="full_name" name="full_name" value="{{ profile.full_name }}" required />
+      </div>
+
+      <div class="field">
+        <label for="agency_name">Agency / Office Name</label>
+        <input type="text" id="agency_name" name="agency_name" value="{{ profile.agency_name }}" placeholder="Optional" />
+      </div>
+
+      <div class="field">
+        <label for="phone_number">Phone Number *</label>
+        <input type="text" id="phone_number" name="phone_number" value="{{ profile.phone_number }}" placeholder="03xx-xxxxxxx" required />
+      </div>
+
+      <div class="field">
+        <label for="whatsapp_number">WhatsApp Number</label>
+        <input type="text" id="whatsapp_number" name="whatsapp_number" value="{{ profile.whatsapp_number }}" placeholder="923xxxxxxxxx" />
+      </div>
+
+      <div class="field">
+        <label for="working_areas">Working Areas / Sectors</label>
+        <input type="text" id="working_areas" name="working_areas" value="{{ profile.working_areas }}" placeholder="e.g. G-9, F-11, Ghauri Town, Bahria Town" />
+      </div>
+
+      <button type="submit" class="btn">Save Dealer Profile</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ heading }} | Mustafa Properties</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f6fa;
+            color: #1e293b;
+            padding: 24px 16px;
+        }
+        .box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        h2 { margin-bottom: 18px; color: #0f172a; }
+        form p { margin-bottom: 14px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .btn-save {
+            background: #1d4ed8;
+            color: #ffffff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-save:hover { background: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <a href="{% url 'property_list' %}" class="back-link">&larr; Back to Listings</a>
+        <h2>{{ heading }}</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-save">Save Property</button>
+        </form>
+    </div>
+</body>
+</html>

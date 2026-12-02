@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ prop.title }} | Mustafa Properties</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f6fa;
+            color: #1e293b;
+            padding: 24px 16px;
+        }
+        .box {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .hero-img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 14px 0 20px;
+        }
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #047857;
+            margin: 8px 0 16px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .desc {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            white-space: pre-line;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-edit { background: #fef3c7; color: #92400e; }
+        .btn-delete { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <a href="{% url 'property_list' %}" class="back-link">&larr; Back to Listings</a>
+        <h1>{{ prop.title }}</h1>
+        <div class="price">Rs. {{ prop.price }} ({{ prop.get_purpose_display }})</div>
+
+        {% if prop.image %}
+            <img src="{{ prop.image.url }}" alt="{{ prop.title }}" class="hero-img">
+        {% endif %}
+
+        <div class="grid">
+            <div><strong>Property Type:</strong><br>{{ prop.get_property_type_display }}</div>
+            <div><strong>City:</strong><br>{{ prop.city }}</div>
+            <div><strong>Sector / Society:</strong><br>{{ prop.sector_or_society }}</div>
+            <div><strong>Contact Phone:</strong><br>{{ prop.contact_phone }}</div>
+            <div><strong>User ID:</strong><br>{{ prop.owner.id }} ({{ prop.owner.username }})</div>
+            <div><strong>Full Address:</strong><br>{{ prop.address|default:"Not specified" }}</div>
+        </div>
+
+        <h3>Description</h3>
+        <div class="desc">{{ prop.description|default:"No extra details provided." }}</div>
+
+        {% if user == prop.owner %}
+            <div class="actions">
+                <a href="{% url 'edit_property' prop.pk %}" class="btn btn-edit">Edit Property</a>
+                <a href="{% url 'delete_property' prop.pk %}" class="btn btn-delete">Delete Property</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

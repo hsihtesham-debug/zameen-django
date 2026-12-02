@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa Properties | VIP Real Estate</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f6fa;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #ffffff;
+            padding: 16px 24px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .brand span { color: #fbbf24; }
+        .nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .user-badge {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .btn-gold { background: #f59e0b; color: #0f172a; }
+        .btn-gold:hover { background: #d97706; }
+        .btn-light { background: #ffffff; color: #0f172a; }
+        .btn-light:hover { background: #e2e8f0; }
+        .btn-outline { background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.45); }
+        .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .filter-box {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            align-items: center;
+        }
+        .filter-box input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .filter-box input:focus {
+            outline: none;
+            border-color: #1d4ed8;
+        }
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-primary { background: #1d4ed8; color: #ffffff; }
+        .btn-primary:hover { background: #1e40af; }
+        .btn-reset { background: #e2e8f0; color: #334155; }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            border: 1px solid #e2e8f0;
+        }
+        .card-img {
+            width: 260px;
+            min-height: 190px;
+            background: #e2e8f0;
+            flex-shrink: 0;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .no-img {
+            width: 100%;
+            height: 100%;
+            min-height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 14px;
+            background: #f1f5f9;
+        }
+        .card-body {
+            padding: 18px 22px;
+            flex: 1;
+            min-width: 260px;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .card-title:hover { color: #1d4ed8; }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge-status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge-verified {
+            background: #16a34a;
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #047857;
+            margin: 8px 0;
+        }
+        .meta {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 14px;
+        }
+        .meta p { margin-bottom: 4px; }
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .btn-view { background: #0f172a; color: #ffffff; }
+        .btn-edit { background: #fef3c7; color: #92400e; }
+        .btn-delete { background: #fee2e2; color: #991b1b; }
+        .empty-state {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            color: #64748b;
+        }
+        @media (max-width: 680px) {
+            .card-img { width: 100%; height: 210px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'property_list' %}" class="brand">Mustafa <span>Properties</span></a>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <span class="user-badge">{{ user.username }} (ID: {{ user.id }})</span>
+                    <a href="{% url 'my_properties' %}" class="btn btn-light">My Properties</a>
+                    <a href="{% url 'dealer_profile' %}" class="btn btn-outline">Dealer Profile</a>
+                    <a href="{% url 'add_property' %}" class="btn btn-gold">+ Add Property</a>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-light">Login</a>
+                    <a href="{% url 'signup' %}" class="btn btn-gold">Create Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <form method="get" class="filter-box">
+            <input type="text" name="city" placeholder="City (e.g. Islamabad)" value="{{ city }}">
+            <input type="text" name="sector" placeholder="Sector / Society (e.g. G-9)" value="{{ sector }}">
+            <input type="number" name="user_id" placeholder="User ID" value="{{ user_id }}">
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a href="{% url 'property_list' %}" class="btn btn-reset">Reset</a>
+            </div>
+        </form>
+
+        {% for item in properties %}
+            <div class="card">
+                <div class="card-img">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    {% else %}
+                        <div class="no-img">No Photo Uploaded</div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <a href="{% url 'property_detail' item.pk %}" class="card-title">{{ item.title }}</a>
+                        <div class="badges">
+                            <span class="badge">{{ item.get_purpose_display }} • {{ item.get_property_type_display }}</span>
+                            <span class="badge-status">{{ item.get_status_display }}</span>
+                        </div>
+                    </div>
+                    <div class="price">
+                        Rs. {{ item.price }}
+                        {% if item.area_size %}<span style="font-size:14px; color:#475569;">({{ item.area_size }})</span>{% endif %}
+                    </div>
+                    <div class="meta">
+                        <p><strong>Location:</strong> {{ item.sector_or_society }}, {{ item.city }}</p>
+                        <p>
+                            <strong>Dealer:</strong>
+                            {% if item.owner.dealer_profile %}
+                                {{ item.owner.dealer_profile.full_name }}
+                                {% if item.owner.dealer_profile.agency_name %}({{ item.owner.dealer_profile.agency_name }}){% endif %}
+                                {% if item.owner.dealer_profile.is_verified %}
+                                    <span class="badge-verified">Verified</span>
+                                {% endif %}
+                            {% else %}
+                                {{ item.owner.username }}
+                            {% endif %}
+                            &nbsp;|&nbsp; <strong>Phone:</strong> {{ item.contact_phone }}
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'property_detail' item.pk %}" class="btn btn-view">View Details</a>
+                        {% if user == item.owner %}
+                            <a href="{% url 'edit_property' item.pk %}" class="btn btn-edit">Edit</a>
+                            <a href="{% url 'delete_property' item.pk %}" class="btn btn-delete">Delete</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No properties found matching your filter.</h3>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

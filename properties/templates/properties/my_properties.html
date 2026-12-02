@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Properties - Dealer Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 16px;
+      color: #222;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 16px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      background: #0d6efd;
+    }
+    .btn-green {
+      background: #198754;
+    }
+    .btn-gray {
+      background: #6c757d;
+    }
+    .btn-red {
+      background: #dc3545;
+    }
+    .badge-verified {
+      display: inline-block;
+      background: #198754;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+    .prop-item {
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .prop-item:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .msg {
+      background: #e6f4ea;
+      color: #137333;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="card">
+      <div class="header-row">
+        <div>
+          <h2 style="margin: 0;">
+            Dealer Dashboard
+            {% if dealer_profile and dealer_profile.is_verified %}
+              <span class="badge-verified">Verified Dealer</span>
+            {% endif %}
+          </h2>
+          {% if dealer_profile %}
+            <p style="margin: 6px 0 0; color: #555;">
+              <strong>{{ dealer_profile.full_name }}</strong>
+              {% if dealer_profile.agency_name %} — {{ dealer_profile.agency_name }}{% endif %}
+              {% if dealer_profile.working_areas %}<br />Areas: {{ dealer_profile.working_areas }}{% endif %}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="actions">
+          <a href="{% url 'add_property' %}" class="btn btn-green">+ Add Property</a>
+          <a href="{% url 'dealer_profile' %}" class="btn btn-gray">Edit Profile</a>
+          <a href="{% url 'property_list' %}" class="btn">All Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top: 0;">My Properties ({{ properties|length }})</h3>
+
+      {% if properties %}
+        {% for prop in properties %}
+          <div class="prop-item">
+            <div class="header-row">
+              <strong>{{ prop.title }}</strong>
+              <span class="status-badge">{{ prop.get_status_display }}</span>
+            </div>
+            <p style="margin: 6px 0; color: #444;">
+              {{ prop.get_purpose_display }} | {{ prop.get_property_type_display }}
+              {% if prop.area_size %} | {{ prop.area_size }}{% endif %}
+              <br />
+              <strong>PKR {{ prop.price }}</strong> — {{ prop.sector_or_society }}, {{ prop.city }}
+            </p>
+            <div class="actions">
+              <a href="{% url 'property_detail' prop.pk %}" class="btn btn-gray">View</a>
+              <a href="{% url 'edit_property' prop.pk %}" class="btn">Edit</a>
+              <a href="{% url 'delete_property' prop.pk %}" class="btn btn-red">Delete</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p style="color: #666;">Abhi aap ne koi property add nahi ki. "+ Add Property" par click kar ke pehli property lagayein.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
