@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-BASE_DIR = Path('_ _file_ _').resolve().parent.parent
+BASE_DIR = Path(_ _file_ _).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
