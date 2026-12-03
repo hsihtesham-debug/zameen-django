@@ -10,11 +10,9 @@ SECRET_KEY = os.environ.get(
 ROOT_URLCONF = 'my_zameen.urls'
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = [
-    "zameen-django-production.up.railway.app",
-    ".up.railway.app",
-    "127.0.0.1",
-    "localhost",
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS", "zameen-django.onrender.com"
+).split(",")
 ]
 
 CSRF_TRUSTED_ORIGINS = [
