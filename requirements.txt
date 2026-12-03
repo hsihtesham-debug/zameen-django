@@ -1,6 +1,6 @@
 asgiref==3.12.1
 Django==5.2.10
-pillow==0.13.0
+pillow==12.3.0
 sqlparse==0.6.1
 tzdata==2026.6
 gunicorn
