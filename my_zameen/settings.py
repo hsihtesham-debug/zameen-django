@@ -11,9 +11,8 @@ ROOT_URLCONF = 'my_zameen.urls'
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS", "zameen-django.onrender.com"
+    "ALLOWED_HOSTS", "zameen_django".fly.dev"
 ).split(",")
-]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://zameen-django-production.up.railway.app",
